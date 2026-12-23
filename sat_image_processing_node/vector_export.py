@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 from sentinelhub import transform_point, pixel_to_utm, get_utm_crs, CRS
 from geographic_msgs.msg import MapFeature, KeyValue
-import rospy
+import rclpy
 import uuid
 from uuid_msgs.msg import UniqueID
 from std_msgs.msg import Header

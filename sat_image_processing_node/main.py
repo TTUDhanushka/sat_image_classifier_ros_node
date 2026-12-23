@@ -4,7 +4,8 @@
 # ---------------------------------------------------
 # Description: 
 
-import rospy
+import rclpy
+from rclpy.node import Node
 from std_msgs.msg import Float32
 from sensor_msgs.msg import CompressedImage
 from geographic_msgs.msg import GeoPoint, MapFeature
@@ -31,6 +32,8 @@ import numpy as np
 import cv2
 from PIL import Image
 
+
+class 
 
 class SentinelDownloader:
     def __init__(self) -> None:
@@ -307,8 +310,8 @@ class GeoInfo:
 
 def main() -> None:
     # ROS node start
-    rospy.init_node(name='SatelliteImgProcessingNode',
-                    anonymous=False)
+    rclpy.init(name='SatelliteImgProcessingNode',
+                anonymous=False)
 
     # True color satellite image preview topic
     sat_img_preview_pub = rospy.Publisher('/sat_image_preview', CompressedImage, queue_size=10)
@@ -344,13 +347,15 @@ def main() -> None:
                                         args=(geo_location_cache, stop_event, classifier_obj))
     sat_img_acquiring_thread.start()
 
-    rate = rospy.Rate(10)
+    rate = rclpy.Rate(10)
 
-    rospy.spin()
 
     while not stop_event.is_set():
-
-        if KeyboardInterrupt:
+        try:
+            rclpy.spin()
+        except KeyboardInterrupt:
+            pass
+        finally:
             stop_event.set()
 
             sleep(10)
